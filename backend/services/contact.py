@@ -1,13 +1,7 @@
-import smtplib
-from email.message import EmailMessage
+import os
+import resend
 
-from backend.core.config import (
-    SMTP_HOST,
-    SMTP_PORT,
-    SMTP_USERNAME,
-    SMTP_PASSWORD,
-    CONTACT_RECEIVER_EMAIL
-)
+from backend.core.config import CONTACT_RECEIVER_EMAIL
 
 
 def send_contact_email(
@@ -17,18 +11,19 @@ def send_contact_email(
     message: str
 ):
 
-    if not SMTP_USERNAME or not SMTP_PASSWORD:
-        raise ValueError("Email credentials are not configured.")
+    api_key = os.getenv("RESEND_API_KEY")
 
-    email = EmailMessage()
+    if not api_key:
+        raise ValueError("Resend API key is not configured.")
 
-    email["Subject"] = f"Portfolio Contact: {subject}"
-    email["From"] = SMTP_USERNAME
-    email["To"] = CONTACT_RECEIVER_EMAIL
-    email["Reply-To"] = sender_email
+    resend.api_key = api_key
 
-    email.set_content(
-        f"""
+    email = {
+        "from": "JUICE PORTFOLIO <onboarding@resend.dev>",
+        "to": [CONTACT_RECEIVER_EMAIL],
+        "reply_to": sender_email,
+        "subject": f"Portfolio Contact: {subject}",
+        "text": f"""
 New message from your portfolio.
 
 Name: {name}
@@ -38,11 +33,8 @@ Subject: {subject}
 Message:
 {message}
 """
-    )
+    }
 
-    with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
-        server.starttls()
-        server.login(SMTP_USERNAME, SMTP_PASSWORD)
-        server.send_message(email)
+    response = resend.Emails.send(email)
 
-    return True
+    return response
