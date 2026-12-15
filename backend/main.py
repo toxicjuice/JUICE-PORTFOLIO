@@ -35,7 +35,7 @@ app.include_router(
 
 
 # FRONTEND DIRECTORY
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
 
 
 # SERVE FRONTEND FILES
