@@ -967,7 +967,16 @@ p {
 
 .menu-toggle {
     display: none;
+   flex-direction: column;
+   gap: 5px;
 }
+   .menu-toggle span {
+    display: block;
+    width: 21px;
+    height: 2px;
+    background: var(--primary);
+}
+
 
 @media (max-width: 650px) {
 
