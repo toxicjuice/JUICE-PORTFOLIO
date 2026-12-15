@@ -1,7 +1,4 @@
-from pathlib import Path
-
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
 
 from backend.api.routes import router as contact_router
 
@@ -18,18 +15,6 @@ app.include_router(
     contact_router,
     prefix="/api/v1",
     tags=["Contact"]
-)
-
-
-# FRONTEND DIRECTORY
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
-
-
-# SERVE FRONTEND FILES
-app.mount(
-    "/site",
-    StaticFiles(directory=FRONTEND_DIR),
-    name="frontend"
 )
 
 
