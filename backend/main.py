@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 
 from backend.api.routes import router as contact_router
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 app = FastAPI(
     title="JUICE PORTFOLIO",
